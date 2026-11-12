@@ -139,9 +139,10 @@
     .nav-badge img {
       height: 138px; width: auto; display: block;
       filter: drop-shadow(0 14px 22px rgba(0,0,0,.4));
-      transition: height .35s cubic-bezier(.22,1,.36,1);
+      transform-origin: top center;
+      transition: transform .35s cubic-bezier(.22,1,.36,1);
     }
-    nav.scrolled .nav-badge img { height: 92px; }
+    nav.scrolled .nav-badge img { transform: scale(0.667); }
     .nav-links-left, .nav-links-right { flex-shrink: 0; }
 
     .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
@@ -299,7 +300,7 @@
     .why-point-title { font-weight: 800; font-size: 16px; margin-bottom: 5px; color: var(--black); letter-spacing: .2px; }
     .why-point-desc { font-size: 14px; color: var(--gray); line-height: 1.7; font-weight: 500; }
     .why-right-col { padding-top: 16px; }
-    .why-cta-block { background: var(--white); border: 1px solid var(--border); padding: 40px; margin-top: 40px; border-left: 5px solid var(--teal); }
+    .why-cta-block { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--teal); padding: 40px; margin-top: 40px; }
     .why-cta-block p { font-size: 17px; color: var(--gray); line-height: 1.7; margin-bottom: 28px; font-weight: 500; }
 
     /* ─── RECENT PROJECTS — sticky photo stack ───
@@ -484,6 +485,61 @@
 
     @media(max-width:900px){.pg-projects-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:640px){.pg-projects-grid{grid-template-columns:1fr}.cpage-layout{grid-template-columns:1fr}}
+
+    /* === UPGRADE 11-12: industrial demolition identity (hero untouched) === */
+    :root{--conc:#151515;--conc-2:#1d1d1d;--bone:#ECE7DD;--haz:#F2B705}
+    #services,#why,#reviews,#faq,#area{background:var(--conc);color:var(--bone)}
+    #why,#faq{background:var(--conc-2)}
+    #services,#why,#projects,#reviews,#faq,#area,#quote{position:relative}
+    #services:before,#reviews:before,#area:before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(-45deg,var(--haz) 0 18px,#111 18px 36px);z-index:3}
+    .section-title{font-size:clamp(54px,7.4vw,124px)!important;line-height:.88!important;letter-spacing:.5px!important}
+    #services .section-title,#why .section-title,#reviews .section-title,#faq .section-title,#area .section-title{color:var(--bone)}
+    .section-title .teal,.section-title span{color:transparent!important;-webkit-text-stroke:2px var(--haz)}
+    .section-label{color:var(--haz)!important;letter-spacing:3px!important}
+    #services .section-sub,#why .section-sub,#area .section-sub,#reviews .section-sub,#faq .section-sub{color:rgba(236,231,221,.66)!important}
+    .slam{opacity:0;transform:scale(1.35);filter:blur(10px);transition:opacity .5s ease,transform .9s cubic-bezier(.16,1.2,.3,1),filter .6s ease}
+    .slam.in{opacity:1;transform:none;filter:none}
+    .shake{animation:wpshake .45s ease}
+    @keyframes wpshake{0%,100%{transform:none}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,2px)}80%{transform:translate(2px,-1px)}}
+    .service-card{background:#0f0f0f!important;border:1px solid rgba(236,231,221,.1)!important;position:relative}
+    .service-card:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(-45deg,var(--haz) 0 8px,#111 8px 16px);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+    .service-card:hover:after{transform:scaleX(1)}
+    .service-card:hover{box-shadow:0 30px 70px rgba(0,0,0,.6)!important}
+    .service-name{color:var(--bone)!important;font-size:30px!important}
+    .service-desc{color:rgba(236,231,221,.62)!important}
+    .service-learn{color:var(--haz)!important}
+    .service-photo img,.proj-inner img{filter:grayscale(1) contrast(1.1);transition:filter .9s ease,transform .5s ease!important}
+    .service-card:hover .service-photo img,.in-color img{filter:grayscale(0) contrast(1.05)!important}
+    .service-icon{background:var(--haz)!important;color:#111!important;box-shadow:none!important}
+    .why-num{background:transparent!important;color:var(--haz)!important;font-size:46px!important;min-width:70px!important;height:auto!important;justify-content:flex-start!important}
+    .why-point{border-top:1px solid rgba(236,231,221,.12);padding-top:22px}
+    .why-point-title{color:var(--bone)!important;font-size:20px!important}
+    .why-point-desc{color:rgba(236,231,221,.62)!important}
+    .why-cta-block{background:#0f0f0f!important;border:1px solid rgba(236,231,221,.12)!important;border-top:4px solid var(--haz)!important}
+    .why-cta-block p{color:rgba(236,231,221,.7)!important}
+    .reviews-score{color:var(--bone)!important;font-size:clamp(110px,12vw,180px)!important}
+    .reviews-count{color:rgba(236,231,221,.6)!important}
+    .reviews-grid{background:rgba(236,231,221,.1)!important;border-color:rgba(236,231,221,.1)!important}
+    .review-card{background:#101010!important}
+    .review-text{color:rgba(236,231,221,.8)!important;font-size:17px!important}
+    .review-name{color:var(--bone)!important}
+    .review-footer{border-color:rgba(236,231,221,.1)!important}
+    .review-av{background:var(--haz)!important;color:#111!important}
+    #faq{border-top:0!important}
+    details.faq-item{background:#121212!important;border-color:rgba(236,231,221,.12)!important}
+    details.faq-item summary{color:var(--bone)!important}
+    details.faq-item[open]{border-color:var(--haz)!important}
+    .faq-icon{background:transparent!important;border-color:rgba(236,231,221,.3)!important;color:var(--bone)!important}
+    details.faq-item[open] .faq-icon{background:var(--haz)!important;color:#111!important}
+    .faq-body{color:rgba(236,231,221,.66)!important}
+    .area-county-name{color:var(--bone)!important;border-color:var(--haz)!important;font-size:28px!important}
+    .area-chip{background:#101010!important;border-color:rgba(236,231,221,.14)!important;color:rgba(236,231,221,.75)!important}
+    .area-chip:hover{background:var(--haz)!important;color:#111!important;border-color:var(--haz)!important}
+    .cta-title{font-size:clamp(64px,10vw,150px)!important;line-height:.86!important}
+    .cta-stripe{height:14px!important;background:repeating-linear-gradient(-45deg,var(--haz) 0 18px,#111 18px 36px)!important}
+    #trust{border-top:0!important}
+    #services,#why,#reviews,#faq,#area,#cta{overflow-x:clip}
+    @media (prefers-reduced-motion:reduce){.slam{opacity:1;transform:none;filter:none}.shake{animation:none}}
   </style>
 </head>
 <body>
@@ -1479,5 +1535,17 @@
       document.body.classList.remove('hero-mode');
     }
   </script>
+
+<script>
+/* UPGRADE 11-12: headlines slam in with a small impact shake; project photos go from B&W to color */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; var el = e.target; io.unobserve(el); el.classList.add('in');
+    setTimeout(function(){ var sec = el.closest('section'); if (sec && !reduce) { sec.classList.add('shake'); setTimeout(function(){ sec.classList.remove('shake'); }, 500); } }, 520); }); }, { threshold: .4 });
+  document.querySelectorAll('#services .section-title,#why .section-title,#reviews .section-title,#faq .section-title,#area .section-title,#projects .section-title,.cta-title').forEach(function(h){ h.classList.add('slam'); io.observe(h); });
+  var cio = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('in-color', e.isIntersecting); }); }, { threshold: .55 });
+  document.querySelectorAll('.proj-inner').forEach(function(p){ cio.observe(p); });
+})();
+</script>
 </body>
 </html>
